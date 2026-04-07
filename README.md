@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentFlow Pro
 
-## Getting Started
+Unified rental management suite built on Next.js 14 (App Router) with one shared product workspace:
 
-First, run the development server:
+- Tenant directory and profile management
+- Invoice Studio with meter-based billing and dues
+- Quick Receipt generator with QR and export
+- Maintenance + unpaid tracking
+- Reports, trends, and top-tenant analytics
+
+`/dashboard`, `/invoice`, and `/receipt` now open the same unified app surface with contextual defaults.
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- React 18
+- Firebase Web SDK
+- Tailwind + shadcn-style reusable UI components (`components/ui/*`)
+- QR code + export utilities: `qrcode`, `html2canvas`, `jspdf`
+
+## Data Interconnection
+
+The app uses a single state model and key:
+
+- `rentflow_app_v2` (property, tenants, invoices, receipts, monthly, unpaid, maintenance)
+
+Backend persistence:
+
+- `GET /api/workspace?workspaceId=<id>`
+- `PUT /api/workspace?workspaceId=<id>`
+
+The API stores workspace data server-side in `data/workspaces.json`.
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` (auto-redirects to `/dashboard`).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Build Check
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Firebase
 
-To learn more about Next.js, take a look at the following resources:
+Firebase config is wired in:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `lib/firebase.js` (project config)
+- `components/FirebaseProvider.js` (auth session)
+- `components/RentflowWorkspace.js` (frontend state + backend sync)
+- `app/api/workspace/route.js` (backend API persistence)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Auth controls are in the top navbar (Google Sign-In / Sign-Out).
 
-## Deploy on Vercel
+## Deploy (Firebase Hosting)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm install -g firebase-tools
+firebase login
+firebase init
+firebase deploy
+```

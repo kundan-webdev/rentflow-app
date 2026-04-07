@@ -1,0 +1,205 @@
+.reportsShell {
+  display: grid;
+  gap: 14px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabButton {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-input);
+  color: var(--ink-2);
+  padding: 7px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabButtonActive {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--accent-on);
+}
+
+.panelCard {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: transparent;
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.panelCard h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.panelCard h3 {
+  margin: 14px 0 8px;
+  font-size: 14px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.statCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--surface-input);
+}
+
+.statCard p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.statCard strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+}
+
+.toneCredit strong {
+  color: #169c48;
+}
+
+.toneDue strong {
+  color: #d03535;
+}
+
+.tonePartial strong {
+  color: #bf8408;
+}
+
+.split {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.filterRow select,
+.filterRow input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-input);
+  color: var(--ink);
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.filterGrow {
+  flex: 1;
+  min-width: 220px;
+}
+
+.actionRow {
+  display: flex;
+  gap: 6px;
+}
+
+.tableWrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 12px;
+  padding: 8px 6px;
+  vertical-align: top;
+}
+
+.empty {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+}
+
+.listRow {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-input);
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.dueBadge {
+  border-radius: 999px;
+  border: 1px solid rgba(208, 53, 53, 0.35);
+  color: #d03535;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.creditText {
+  color: #169c48;
+}
+
+.debitText {
+  color: #d03535;
+}
+
+.exportGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.exportCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-input);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.exportCard p {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .table {
+    min-width: 560px;
+  }
+}
